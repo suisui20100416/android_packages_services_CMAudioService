@@ -33,10 +33,10 @@ LOCAL_JNI_SHARED_LIBRARIES := libcmaudio_jni
 
 LOCAL_PRIVILEGED_MODULE := true
 
-# Sign the package when not using test-keys
-ifneq ($(DEFAULT_SYSTEM_DEV_CERTIFICATE),build/target/product/security/testkey)
-LOCAL_CERTIFICATE := cyngn-priv-app
-endif
+# CM_AGS_W09: 上游在非 test-keys 构建时使用 Cyanogen 私有 cyngn-priv-app
+# 密钥（社区自编译无法获得，且与其它系统应用密钥不一致）。自编译 ROM
+# 统一使用 PRODUCT_DEFAULT_DEV_CERTIFICATE（本设备为 releasekey）。
+# LOCAL_CERTIFICATE := cyngn-priv-app
 
 include $(BUILD_PACKAGE)
 
